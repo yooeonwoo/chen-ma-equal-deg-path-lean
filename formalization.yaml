@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "The density of graphs with no equal-degree path of a fixed length"
+  description: >-
+    A Lean 4 formalization of the asymptotic upper bound for equal-degree paths of length
+    at least six, the sharper even-length bound, and odd-length asymptotic sharpness.
+    The library includes a corrected path-extension lemma and a checked infinite family
+    of counterexamples to its printed part (c).
+  authors: ["Eonwoo Yoo (yooeonwoo)"]
+  responsible_maintainers: ["Eonwoo Yoo (yooeonwoo)"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C38"]
+
+sources:
+  - title: "The density of graphs with no ℓ-path connecting equal-degree vertices: a short proof"
+    authors: ["Yamaan Attwa", "Matías Azócar Carvajal", "Simona Boyadzhiyska", "Théo Pierron", "Anusch Taraz"]
+    id: "arxiv:2605.09798"
+    type: "paper"
+    location: "Theorem 1.3, Lemma 2.1, Sections 2.1 and 2.2. https://arxiv.org/abs/2605.09798"
+    relationship: "formalizes"
+    note: >-
+      The four compared theorems capture the asymptotic upper bound, its even-length
+      refinement and the odd-length lower bound and limit. The discrepancy in Lemma 2.1(c)
+      and its resolution are described under fidelity.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Four unconditional theorems over the stated finite graph definitions, attainment
+    of the extremal edge count, the all-orders lower bound for odd lengths, the corrected
+    three-part path lemma, and the counterexample family to the printed part (c).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "ChenMaEqualDegPath.asymptotic_upper_bound"
+      file: "ChenMaEqualDegPath/UpperBounds.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "ChenMaEqualDegPath.even_length_upper_bound"
+      file: "ChenMaEqualDegPath/UpperBounds.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "ChenMaEqualDegPath.odd_length_lower_bound"
+      file: "ChenMaEqualDegPath/Bipartite.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "ChenMaEqualDegPath.odd_length_asymptotic_tight"
+      file: "ChenMaEqualDegPath/Extremal.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "AI-assisted Lean 4 formalization"
+      tool_setup: >-
+        Original Lean 4 code written using the supplied local LaTeX and Mathlib with
+        iterative local elaboration, axiom inspection and kernel verification.
+      prompting_notes: >-
+        The specification supplied the statements, the required axiom boundary,
+        the local paper and the Palomar packaging requirements. The corrected
+        freshness hypothesis for the lemma was agreed after checking the counterexample.
+  notes: >-
+    The four sorry placeholders in Challenge.lean are comparison targets. The proof
+    library and the two shared definitions have no placeholders.
+
+fidelity:
+  divergences: >-
+    Lemma 2.1(c) as printed admits the infinite family K_{2,2,r} for r at least 12.
+    Take the first part as B, the second as the endpoints x and y, t=2, k=3 and D=r.
+    The edge from x to any vertex of the large part witnesses the neighborhood
+    hypothesis. Any simple x-y path contains at most four vertices outside the large
+    independent part and at most three inside it, so its length is at most six.
+    Counterexample.large_vertices_paths_c_counterexample proves this for all such r.
+    The corrected lemma requires both internal vertices of the witnessing bridge to
+    avoid B and both endpoints. The upper bound fixes the bridge before choosing
+    the endpoints and excludes its internal vertices from the distinct-degree count.
+    In the odd-length argument the proof takes a prescribed number m of highest-degree
+    vertices with a common cutoff D. If the vertices X with at least two neighbors
+    in that set are independent, double counting gives mD ≤ m|X|+n and their complement
+    is a vertex cover. This yields e ≤ n²/4+mn+n²/m, accounting explicitly for the
+    asymptotic error in Section 2.2. Even orders use K_{m-1,m+1} to prove the full limit.
+    The four compared statements require no additional hypothesis.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    Mechanically checked with the pinned local Lean toolchain. The local comparison
+    uses the requested no-sandbox option. The submission configuration uses the
+    three standard permitted axioms.
+
+alignment:
+  namespace: "ChenMaEqualDegPath"
+  definitions:
+    - source: "A simple path of fixed length with distinct endpoints of equal degree"
+      lean: "ChenMaEqualDegPath.HasEqualDegreePath"
+      module: "Challenge"
+    - source: "The extremal number p_ℓ(n)"
+      lean: "ChenMaEqualDegPath.extremalEqualDegreePath"
+      module: "Challenge"
+  statements:
+    - source: "Theorem 1.3"
+      lean: "ChenMaEqualDegPath.asymptotic_upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Uniform graph bound for every fixed length at least six and every positive error tolerance."
+    - source: "Section 2.1, even lengths"
+      lean: "ChenMaEqualDegPath.even_length_upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Linear error for every graph order with the explicit constant 2k+6."
+    - source: "Introduction, odd-length construction"
+      lean: "ChenMaEqualDegPath.odd_length_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "An explicit complete bipartite witness on 2m+1 vertices for every odd length."
+    - source: "Theorem 1.3 and odd-length sharpness"
+      lean: "ChenMaEqualDegPath.odd_length_asymptotic_tight"
+      module: "Solution"
+      status: "proved"
+      note: "Convergence to one quarter along the full sequence of orders for odd lengths at least seven."

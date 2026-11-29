@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ChenMaEqualDegPath.asymptotic_upper_bound",
+    "ChenMaEqualDegPath.even_length_upper_bound",
+    "ChenMaEqualDegPath.odd_length_lower_bound",
+    "ChenMaEqualDegPath.odd_length_asymptotic_tight"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
